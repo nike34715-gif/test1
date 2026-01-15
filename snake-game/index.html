@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐍 贪吃蛇 - Snake Game</title>
+    <meta name="description" content="一个精美的现代化贪吃蛇游戏，使用霓虹灯效果设计">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="game-container">
+        <!-- 标题 -->
+        <header class="game-header">
+            <h1 class="neon-title">🐍 SNAKE</h1>
+            <p class="subtitle">经典贪吃蛇游戏</p>
+        </header>
+
+        <!-- 分数面板 -->
+        <div class="score-panel">
+            <div class="score-item">
+                <span class="score-label">分数</span>
+                <span class="score-value" id="score">0</span>
+            </div>
+            <div class="score-item">
+                <span class="score-label">最高分</span>
+                <span class="score-value high-score" id="highScore">0</span>
+            </div>
+        </div>
+
+        <!-- 游戏画布容器 -->
+        <div class="canvas-wrapper">
+            <canvas id="gameCanvas" width="600" height="600"></canvas>
+
+            <!-- 游戏开始/结束覆盖层 -->
+            <div class="overlay" id="overlay">
+                <div class="overlay-content">
+                    <h2 id="overlayTitle">准备开始</h2>
+                    <p id="overlayMessage">按空格键或点击开始按钮</p>
+                    <button class="btn btn-start" id="startBtn">开始游戏</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 控制按钮 -->
+        <div class="controls">
+            <button class="btn btn-control" id="pauseBtn" disabled>
+                <span id="pauseText">暂停</span>
+            </button>
+            <button class="btn btn-control" id="restartBtn">
+                重新开始
+            </button>
+        </div>
+
+        <!-- 移动端方向控制 -->
+        <div class="mobile-controls">
+            <button class="direction-btn up" id="upBtn">▲</button>
+            <div class="horizontal-controls">
+                <button class="direction-btn left" id="leftBtn">◀</button>
+                <button class="direction-btn right" id="rightBtn">▶</button>
+            </div>
+            <button class="direction-btn down" id="downBtn">▼</button>
+        </div>
+
+        <!-- 游戏说明 -->
+        <div class="instructions">
+            <h3>🎮 操作说明</h3>
+            <ul>
+                <li><kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> 或 <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd>
+                    <kbd>D</kbd> 控制方向
+                </li>
+                <li><kbd>空格</kbd> 暂停/继续游戏</li>
+                <li>长按方向键加速 🚀</li>
+                <li>吃到食物蛇身会变长，撞墙或撞到自己游戏结束</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+
+</html>

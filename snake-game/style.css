@@ -1,0 +1,411 @@
+/* ==========================================
+   贪吃蛇游戏样式 - 哆啦A梦风格
+   ========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap');
+
+:root {
+    /* 哆啦A梦主色调 */
+    --doraemon-blue: #00a0dc;
+    --doraemon-blue-light: #4dc4f0;
+    --doraemon-blue-dark: #0077b3;
+    --doraemon-white: #ffffff;
+    --doraemon-red: #e60012;
+    --doraemon-yellow: #ffd400;
+    --doraemon-nose-red: #c41e3a;
+
+    /* 背景色 */
+    --bg-gradient-start: #87ceeb;
+    --bg-gradient-end: #e0f4ff;
+    --bg-card: rgba(255, 255, 255, 0.95);
+    --bg-overlay: rgba(0, 160, 220, 0.9);
+
+    /* 文字色 */
+    --text-primary: #333333;
+    --text-secondary: #666666;
+    --text-white: #ffffff;
+
+    /* 尺寸 */
+    --canvas-size: 400px;
+    --border-radius: 20px;
+}
+
+/* 基础样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Nunito', 'Microsoft YaHei', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+
+    /* 哆啦A梦可爱图案背景 */
+    background-image: url('doraemon_bg.png');
+    background-size: 400px 400px;
+    background-repeat: repeat;
+    background-position: center;
+}
+
+/* 游戏容器 */
+.game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    max-width: 500px;
+    width: 100%;
+}
+
+/* 标题样式 - 哆啦A梦风格 */
+.game-header {
+    text-align: center;
+}
+
+.neon-title {
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--doraemon-blue);
+    text-shadow:
+        3px 3px 0 var(--doraemon-white),
+        -1px -1px 0 var(--doraemon-white),
+        1px -1px 0 var(--doraemon-white),
+        -1px 1px 0 var(--doraemon-white),
+        4px 4px 0 var(--doraemon-blue-dark);
+    letter-spacing: 4px;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    margin-top: 8px;
+    font-weight: 700;
+}
+
+/* 分数面板 - 像哆啦A梦的口袋 */
+.score-panel {
+    display: flex;
+    gap: 30px;
+    background: var(--bg-card);
+    padding: 15px 35px;
+    border-radius: 50px;
+    border: 4px solid var(--doraemon-blue);
+    box-shadow:
+        0 6px 0 var(--doraemon-blue-dark),
+        0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.score-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.score-label {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    font-weight: 700;
+}
+
+.score-value {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--doraemon-blue);
+}
+
+.score-value.high-score {
+    color: var(--doraemon-red);
+}
+
+/* 画布容器 - 像任意门的边框 */
+.canvas-wrapper {
+    position: relative;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow:
+        0 8px 0 var(--doraemon-blue-dark),
+        0 12px 30px rgba(0, 0, 0, 0.2);
+    border: 6px solid var(--doraemon-blue);
+    background: var(--doraemon-blue);
+}
+
+#gameCanvas {
+    display: block;
+    background: linear-gradient(135deg, #f0f9ff 0%, #e8f5ff 50%, #d4edff 100%);
+    border-radius: 14px;
+}
+
+/* 覆盖层 */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg-overlay);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 14px;
+    transition: opacity 0.3s ease;
+}
+
+.overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.overlay-content {
+    text-align: center;
+    color: var(--text-white);
+}
+
+.overlay-content h2 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    color: var(--doraemon-white);
+    text-shadow: 2px 2px 0 var(--doraemon-blue-dark);
+}
+
+.overlay-content p {
+    font-size: 1rem;
+    color: var(--doraemon-white);
+    margin-bottom: 20px;
+    opacity: 0.9;
+}
+
+/* 按钮样式 - 哆啦A梦的铃铛风格 */
+.btn {
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-start {
+    background: linear-gradient(180deg, var(--doraemon-yellow) 0%, #f5c400 100%);
+    color: var(--text-primary);
+    border: 4px solid #e6b800;
+    box-shadow: 0 4px 0 #cc9900;
+}
+
+.btn-start:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #cc9900;
+}
+
+.btn-start:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #cc9900;
+}
+
+.controls {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-control {
+    background: var(--doraemon-white);
+    color: var(--doraemon-blue);
+    border: 3px solid var(--doraemon-blue);
+    font-size: 0.9rem;
+    padding: 10px 25px;
+    box-shadow: 0 4px 0 var(--doraemon-blue-dark);
+}
+
+.btn-control:hover:not(:disabled) {
+    background: var(--doraemon-blue-light);
+    color: var(--doraemon-white);
+}
+
+.btn-control:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 var(--doraemon-blue-dark);
+}
+
+.btn-control:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* 移动端方向控制 - 可爱的圆形按钮 */
+.mobile-controls {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.horizontal-controls {
+    display: flex;
+    gap: 60px;
+}
+
+.direction-btn {
+    width: 60px;
+    height: 60px;
+    font-size: 1.5rem;
+    background: var(--doraemon-white);
+    color: var(--doraemon-blue);
+    border: 4px solid var(--doraemon-blue);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 0 var(--doraemon-blue-dark);
+}
+
+.direction-btn:active {
+    background: var(--doraemon-blue-light);
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 var(--doraemon-blue-dark);
+}
+
+/* 游戏说明 - 可爱的卡片风格 */
+.instructions {
+    background: var(--bg-card);
+    padding: 20px;
+    border-radius: var(--border-radius);
+    border: 4px solid var(--doraemon-blue);
+    box-shadow: 0 6px 0 var(--doraemon-blue-dark);
+    width: 100%;
+}
+
+.instructions h3 {
+    color: var(--doraemon-blue);
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+    font-weight: 900;
+}
+
+.instructions ul {
+    list-style: none;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    line-height: 2;
+}
+
+.instructions li {
+    margin-bottom: 5px;
+    padding-left: 20px;
+    position: relative;
+}
+
+.instructions li::before {
+    content: '🔔';
+    position: absolute;
+    left: 0;
+    font-size: 0.8rem;
+}
+
+.instructions kbd {
+    background: var(--doraemon-blue);
+    color: var(--doraemon-white);
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    box-shadow: 0 2px 0 var(--doraemon-blue-dark);
+}
+
+/* 响应式设计 */
+@media (max-width: 480px) {
+    :root {
+        --canvas-size: 320px;
+    }
+
+    .neon-title {
+        font-size: 2rem;
+        letter-spacing: 2px;
+    }
+
+    .score-panel {
+        padding: 10px 20px;
+        gap: 20px;
+    }
+
+    .score-value {
+        font-size: 1.5rem;
+    }
+
+    #gameCanvas {
+        width: var(--canvas-size);
+        height: var(--canvas-size);
+    }
+
+    .mobile-controls {
+        display: flex;
+    }
+
+    .instructions {
+        display: none;
+    }
+}
+
+/* 动画效果 */
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.game-over .overlay-content h2 {
+    animation: pulse 0.8s ease-in-out infinite;
+    color: var(--doraemon-yellow);
+}
+
+/* 加速模式效果 - 哆啦A梦红色警报风格 */
+#gameCanvas.boosting {
+    animation: boost-glow 0.3s ease-in-out infinite alternate;
+}
+
+@keyframes boost-glow {
+    from {
+        box-shadow: inset 0 0 30px rgba(230, 0, 18, 0.2);
+    }
+
+    to {
+        box-shadow: inset 0 0 50px rgba(230, 0, 18, 0.4);
+    }
+}
+
+.canvas-wrapper:has(.boosting) {
+    border-color: var(--doraemon-red);
+    box-shadow:
+        0 8px 0 #b3000e,
+        0 12px 30px rgba(230, 0, 18, 0.3);
+}
